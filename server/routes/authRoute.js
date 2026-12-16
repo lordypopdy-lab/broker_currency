@@ -1,33 +1,6 @@
 const express = require("express");
 const router = express.Router();
 
-const cors = require("cors");
-
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:5174",
-  "https://blockchain-vt.vercel.app",
-  "https://blockchain-vt-kyc.vercel.app",
-];
-
-const corsOptions = {
-  origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
-
-    if (allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-};
-
-router.use(cors(corsOptions));
-router.options("*", cors(corsOptions));
-
 const {
   test,
   Delete,
@@ -90,7 +63,7 @@ router.post("/fetchOTP", fetchOTP);
 router.post("/DeleteKyc", DeleteKyc);
 router.get("/fetchAllKyc", fetchAllKyc);
 router.post("/ApproveKyc", ApproveKyc);
-router.post("verifyOtp", verifyOtp);
+router.post("/verifyOtp", verifyOtp);
 router.post("/DeclineKyc", DeclineKyc);
 router.post("/getMessage", getMessage);
 router.post("/deleteUser", deleteUser);
