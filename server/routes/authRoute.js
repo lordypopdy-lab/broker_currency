@@ -6,8 +6,8 @@ const cors = require("cors");
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://primevests.vercel.app",
-  "https://primevest-kyc.vercel.app",
+  "https://blockchain-vt.vercel.app",
+  "https://blockchain-vt-kyc.vercel.app",
 ];
 
 const corsOptions = {
