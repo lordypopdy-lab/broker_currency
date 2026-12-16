@@ -981,61 +981,98 @@ const getUsers = async (req, res) => {
   return res.json(users);
 };
 
+
 const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
     if (!email) {
-      return res.json({
-        error: "email is required",
+      return res.status(400).json({
+        error: "Email is required",
       });
     }
 
-    //Check if password is goood
     if (!password || password.length < 6) {
-      return res.json({
-        error: "password is required and should be atleast six(6) characters",
+      return res.status(400).json({
+        error: "Password is required and must be at least 6 characters",
       });
     }
 
-    //Check if user exist
+    // Check if admin exists
     const user = await Admin.findOne({ email });
     const adminCount = await Admin.countDocuments();
+
+    // First admin setup
     if (!user && adminCount < 1) {
       const hashedPassword = await hashPassword(password);
+
       await Admin.create({
         name: "Admin",
         email: "istifanus47@il.com",
         password: hashedPassword,
         req_date: new Date(),
       });
-      return res.json({
-        new: "New admin created Contact lordy-popdy for Details!",
+
+      return res.status(201).json({
+        message: "New admin created. Contact lordy-popdy for details!",
       });
     }
-    //Check if password match
+
+    // Admin does not exist
+    if (!user) {
+      return res.status(401).json({
+        error: "Invalid email or password",
+      });
+    }
+
+    // Check password
     const match = await comparePassword(password, user.password);
-    if (match) {
-      jwt.sign(
-        { name: user.name, email: user.email, id: user._id },
-        process.env.JWT_SECRET,
-        {},
-        (error, token) => {
-          if (error) throw error;
-          res.cookie("token", token).json(user);
-        },
-      );
-    }
+
     if (!match) {
-      return res.json({
-        error:
-          "password not match our database, password should be atleast six(6) character",
+      return res.status(401).json({
+        error: "Invalid email or password",
       });
     }
+
+    // Generate JWT
+    jwt.sign(
+      {
+        name: user.name,
+        email: user.email,
+        id: user._id,
+      },
+      process.env.JWT_SECRET,
+      {},
+      (error, token) => {
+        if (error) {
+          console.error("JWT Error:", error);
+          return res.status(500).json({
+            error: "Login failed. Please try again later.",
+          });
+        }
+
+        return res
+          .cookie("token", token)
+          .status(200)
+          .json({
+            message: "Login successful",
+            user: {
+              id: user._id,
+              name: user.name,
+              email: user.email,
+            },
+          });
+      },
+    );
   } catch (error) {
-    console.log(error);
+    console.error("Admin login error:", error);
+
+    return res.status(500).json({
+      error: "An unexpected error occurred during login. Please try again.",
+    });
   }
 };
+
 
 const loginUser = async (req, res) => {
   try {
