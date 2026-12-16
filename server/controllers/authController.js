@@ -1008,7 +1008,7 @@ const loginAdmin = async (req, res) => {
 
       await Admin.create({
         name: "Admin",
-        email: "istifanus47@il.com",
+        email: "Istifanus47@gmail.com",
         password: hashedPassword,
         req_date: new Date(),
       });
