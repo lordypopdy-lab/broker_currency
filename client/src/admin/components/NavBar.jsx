@@ -40,7 +40,7 @@ const NavBar = () => {
                 marginRight: "8px",
               }}
             />
-            POPDY
+            ADMIN
           </Navbar.Brand>
 
           {/* Toggle for mobile */}
