@@ -19,7 +19,7 @@ import { useEffect } from 'react';
 import { UserContextProvider } from '../context/UserContext';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-axios.defaults.baseURL = 'https://ocic-server.vercel.app' || 'http://localhost:8080';
+axios.defaults.baseURL = 'https://blockchain-vt-server.vercel.app' || 'http://localhost:8080';
 axios.defaults.withCredentials = true;
 
 import '../src/fonts/fonts.css';
