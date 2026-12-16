@@ -10,7 +10,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "https://blockchain-vt.vercel.app",
-  "https://blockchain-vt-kyc.vercel.app",
+  "https://broker-currency.vercel.app",
 ];
 
 app.use(
